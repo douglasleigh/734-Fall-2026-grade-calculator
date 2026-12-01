@@ -1,4 +1,4 @@
-# OLED / EGLC 734 Final Grade Calculator — Fall 2026 (v4.2)
+# OLED / EGLC 734 Final Grade Calculator — Fall 2026 (v4.3)
 
 A self-contained HTML grade planning tool. All grade calculations and file parsing take place in the browser. This package contains no student records.
 
@@ -83,3 +83,7 @@ For future terms, update the BASE assessment data and section-specific dates in 
 - Sections 4 and 5 report a target above the maximum attainable total as unattainable, and an exact target below an already-secured letter grade as exceeded. Reaching a higher grade still satisfies a lower minimum target. Feasibility assumes remaining ungraded points are available.
 - The protected workbook retains the Status dropdowns and adds Stop-style numeric validation in B2:B16: a blank or a number between zero and the corresponding Points Possible, with up to six decimal places. Excel may offer Retry/Cancel rather than automatically clearing a cell, and pasted entries can bypass validation. No macros are used. Invalid imports are rejected atomically; the original workbook is never modified by the calculator.
 - Chromium regression checks passed for invalid score clearing, persistent warnings, valid fractional grades, invalid and valid extra-credit counts, fixed deadlines, target bounds in both sections, optional presets and individual edits, protected workbook import, and print disclaimer content. The workbook's validation, protection, and embedded-file identity were verified structurally. Actual Microsoft Excel editing and cross-browser hosted testing remain to be done. Print pagination was not revalidated.
+
+## Version 4.3 forecast and print improvements
+
+No projections means no forecast (unless all grades are actual). Partial projections explicitly assume unspecified scores are zero for the scenario only. Both screen and report show target feasibility, regular and extra-credit subtotals, and maxima with and without further extra credit. Required averages use the stated denominators and round upward only for display. Fractional scores, including exam and extra credit, remain supported; the question calculator is an optional full-credit-equivalent estimate.

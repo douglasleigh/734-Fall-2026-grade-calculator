@@ -25,6 +25,7 @@ main{display:none!important}#print-report{display:block;padding:0;margin:0}
 #print-report tr{break-inside:avoid}#print-report thead{display:table-header-group}
 #print-report .print-disclaimer{border:1.5pt solid #263e50;padding:6pt;margin-top:7pt;break-inside:avoid;font-size:9pt}
 #print-report .print-stamp{font-size:10pt;font-weight:700}
+#print-report p{margin:1pt 0 2pt}#print-report th,#print-report td{padding:1pt 4pt;line-height:1.25}#print-report h2{margin:6pt 0 2pt}#print-report .print-explanation{font-size:8pt}#print-report .print-disclaimer{font-size:8.5pt;line-height:1.22;padding:5pt;margin-top:5pt}
 }
  
 .skip-link{position:absolute;left:10px;top:-100px;padding:12px;background:#fff;color:#182b3d;z-index:10}.skip-link:focus{top:10px}
@@ -39,7 +40,7 @@ input[type=date],input[type=number],select,button,.file-button{border-color:#829
 </head>
 <body>
 <a class="skip-link" href="#setup">Skip to calculator</a><main>
-<header><div class="eyebrow">OLED / EGLC 734 · Fall 2026</div><h1>Final grade calculator</h1><p class="muted">Plan your remaining coursework using actual points, not Canvas's interim weighted grade. 1,000 regular points + up to 105 extra credit points.</p></header>
+<header><div class="eyebrow">OLED / EGLC 734 · Fall 2026 · v4.3</div><h1>Final grade calculator</h1><p class="muted">Plan your remaining coursework using actual points, not Canvas's interim weighted grade. 1,000 regular points + up to 105 extra credit points.</p></header>
 <p id="startup-note" class="notice" role="status"><strong>Interactive calculator not loaded.</strong> If you are viewing this in Canvas or Digital Campus Files, download the HTML file and open it in your browser, or use the hosted calculator link supplied by your instructor. The LMS file preview may block JavaScript. The calculator cannot run until opened in a browser that permits scripts.</p><section id="setup" tabindex="-1"><h2>Set up your calculator</h2>
 <div class="settings">
 <label>Course section<select id="section" autocomplete="off"><option value="25">OLED 734.25HY</option><option value="26">OLED 734.26HY</option><option value="27">EGLC 734.27HY</option></select></label>
@@ -68,7 +69,7 @@ input[type=date],input[type=number],select,button,.file-button{border-color:#829
 <div class="row" style="margin-top:12px"><span class="muted">Set projected regular scores to (optional):</span><div id="presets" class="row"></div></div>
 <p class="muted"><small>Choose a percentage to fill the projected regular scores in this section, or enter your own projected points for each assessment. You can change any prefilled score individually. A preset replaces existing regular projections in this section; extra credit remains separate.</small></p>
 <div id="project-list"></div>
-<fieldset id="ec-calc"><legend>Extra credit question calculator</legend><p id="ec-help" class="muted">30 questions × 3.5 points = 105 possible extra credit points. Select how many questions you expect to answer correctly. This updates only the extra credit projection.</p><div class="row"><label for="ec-count">Correct answers (0–30)</label><input id="ec-count" type="number" min="0" max="30" step="1" autocomplete="off" aria-describedby="ec-help ec-warning"><button id="ec-apply" type="button">Apply to projection</button><span id="ec-points" role="status" aria-live="polite"></span><span id="ec-warning" class="field-error" role="alert" hidden></span></div><p id="ec-needed" class="muted"></p></fieldset>
+<fieldset id="ec-calc"><legend>Extra credit question calculator</legend><p id="ec-help" class="muted">30 questions × 3.5 points = 105 possible extra credit points. Select how many questions you expect to answer correctly. This updates only the extra credit projection. For partial credit, enter fractional points directly in the Extra Credit score field instead.</p><div class="row"><label for="ec-count">Correct answers (0–30)</label><input id="ec-count" type="number" min="0" max="30" step="1" autocomplete="off" aria-describedby="ec-help ec-warning"><button id="ec-apply" type="button">Apply to projection</button><span id="ec-points" role="status" aria-live="polite"></span><span id="ec-warning" class="field-error" role="alert" hidden></span></div><p id="ec-needed" class="muted"></p></fieldset>
 
 </section>
 <section><h2>4. Projected final course grade</h2><div id="forecast" class="metrics"></div><div id="forecast-alert"></div><div id="target-info"></div><p class="muted"><small><strong>Academic standing:</strong> A mathematically attainable course letter grade does not necessarily satisfy graduate academic progression requirements. Confirm applicable requirements with your academic advisor.</small></p></section>
@@ -83,7 +84,7 @@ input[type=date],input[type=number],select,button,.file-button{border-color:#829
 <script>
 'use strict';
 const FIXED_END=new Set(['a7','exam','ec']);
-const END_NOTICE='Final semester deadline: December 18, 2026, at 11:59 p.m. Pacific. Under Office of Student Accessibility and GSEP Registrar policy and the course syllabus, this deadline cannot be extended, including for accommodations. The instructor will not grant exceptions.';
+const END_NOTICE='Final semester deadline: December 18, 2026, at 11:59 p.m. Pacific. Under Office of Student Accessibility policy and the course syllabus, this deadline cannot be extended, including for accommodations. The instructor will not grant exceptions.';
 const SCALE=1000000, KEY='oled734-grade-calculator-v2-fall2026';
 const BASE=[
 ['q1','Quiz 1',25,'2026-09-14'],['a1','Activity 1',50,'2026-09-21'],
@@ -101,7 +102,7 @@ const items=()=>BASE.map(([id,name,max,d])=>{const original=state.section==='26'
 function dueText(d,t){const [hh,mm]=t.split(':').map(Number);return d+' '+(hh%12||12)+':'+String(mm).padStart(2,'0')+' '+(hh<12?'a.m.':'p.m.')+' PT'}
 function dateValid(v){return /^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v}
 function focusRow(id,action){const r=$('row-'+id);if(!r)return;const b=r.querySelector('[data-action="'+action+'"]')||r.querySelector('h3');b?.focus({preventScroll:false})}
-function announce(){const t=totals();$('live-summary').textContent='Current '+fmt(t.earned)+' of '+fmt(t.den)+' points, grade '+grade(t.earned,t.den)+'. Projected '+fmt(t.total)+' points, grade '+grade(t.total)+'.'}
+function announce(){const t=totals();$('live-summary').textContent='Current '+fmt(t.earned)+' of '+fmt(t.den)+' points, grade '+grade(t.earned,t.den)+'. '+forecastText(t);}
 
 const entry=id=>state.items[id]||(state.items[id]={actual:null,projected:null,status:'auto',locked:false});
 const validUnits=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max*SCALE;
@@ -147,23 +148,27 @@ function exactTarget(t,n){
  if(t.earned>=target)return {kind:'met',text:'Your actual scores already secure at least a '+name+'.'};
  return {kind:'open',text:'Target '+name+' remains mathematically attainable with the entered actual grades.'};
 }
+function forecastReady(t){return t.ungraded.length===0||t.blanks.length<t.ungraded.length}
+function forecastText(t){return !forecastReady(t)?'Projected final grade: Not yet calculated.':(t.blanks.length?'Incomplete projection (unspecified scores assumed zero): ':'Projected final grade: ')+fmt(t.total)+' / 1,000 ('+grade(t.total)+').'}
+function targetMessage(t,n){const f=exactTarget(t,n),gap=n*SCALE-t.total,need=n*SCALE-t.earned;if(f.kind!=='open')return f.text;if(!forecastReady(t))return f.text+' Additional points needed: '+fmt(need)+'.';return f.text+' '+(gap<=0?'Your '+(t.blanks.length?'incomplete ':'')+'projection '+(gap===0?'meets':'exceeds')+' the target threshold'+(gap<0?' by '+fmt(-gap)+' points':'')+'.':'You need '+fmt(gap)+' more points beyond this '+(t.blanks.length?'incomplete ':'')+'projection.')}
+function maxRegularText(t){return fmt(t.earned+t.remaining)+' ('+grade(t.earned+t.remaining)+')'}
 function avgReq(n,d){if(n<=0)return '0%';if(n>d||!d)return 'Not possible';return (Math.ceil(n*10000/d)/100).toFixed(2)+'%'}
-function summaries(){const t=totals(),cur=$('current'),ca=$('current-alert'),fo=$('forecast'),fa=$('forecast-alert'),ti=$('target-info'),hasForecast=t.actual.length>0||t.ungraded.some(a=>entry(a.id).projected!==null);cur.replaceChildren(metric('Actual accumulated points',fmt(t.earned)+' / '+fmt(t.den)),metric('Current letter grade',grade(t.earned,t.den),pct(t.earned,t.den)),metric('Regular points remaining',fmt(t.remaining)),metric('Extra credit remaining',fmt(t.ecRemaining)));ca.replaceChildren();
+function summaries(){const t=totals(),cur=$('current'),ca=$('current-alert'),fo=$('forecast'),fa=$('forecast-alert'),ti=$('target-info'),hasForecast=forecastReady(t);cur.replaceChildren(metric('Actual accumulated points',fmt(t.earned)+' / '+fmt(t.den)),metric('Current letter grade',grade(t.earned,t.den),pct(t.earned,t.den)),metric('Regular points remaining',fmt(t.remaining)),metric('Extra credit remaining',fmt(t.ecRemaining)));ca.replaceChildren();
 const priorBlank=t.ungraded.filter(a=>placement(a)==='actual');if(priorBlank.length)notice(ca,priorBlank.length+' prior item(s) have no actual grade. They are excluded from the current denominator and counted as available points for planning. Move them to projected to model a score.');
 
 const bar=$('progress');bar.replaceChildren();for(const [n,c] of [[t.regularEarned,'#39765f'],[t.den-t.regularEarned,'#b7bec6'],[t.remaining,'#7ca7c3'],[Math.max(0,1000*SCALE-t.den-t.remaining),'#f2d0a1']]){const d=el('div');d.style.width=(n/(1000*SCALE)*100)+'%';d.style.background=c;bar.append(d)}
-fo.replaceChildren(metric('Projected total',!hasForecast?'—':fmt(t.total)+' / 1000',!hasForecast?'':pct(t.total,1000*SCALE)),metric('Projected final letter grade',!hasForecast?'—':grade(t.total)),metric('Maximum possible final points',fmt(t.max),grade(t.max)),metric('Projected additional points',fmt(t.projected)));
-fa.replaceChildren();if(!hasForecast)notice(fa,'Enter actual scores or projections to begin a forecast.');else if(t.blanks.length)notice(fa,'Partial forecast: '+t.blanks.length+' ungraded item(s) have no projection. Blank projections contribute 0 to this scenario only; they are not actual zeros.');
+fo.replaceChildren(metric('Projected regular total',hasForecast?fmt(t.regularEarned+t.projectedRegular)+' / 1000':'—'),metric('Extra credit (actual + projected)',hasForecast?fmt(t.earned-t.regularEarned+t.projected-t.projectedRegular):'—'),metric('Projected total',hasForecast?fmt(t.total)+' / 1000':'—',hasForecast?pct(t.total,1000*SCALE):''),metric(t.blanks.length&&hasForecast?'Incomplete projected letter grade':'Projected final letter grade',hasForecast?grade(t.total):'Not yet calculated'),metric('Maximum without further extra credit',maxRegularText(t)),metric('Maximum with all remaining extra credit',fmt(t.max),grade(t.max)),metric('Possible final point range',fmt(t.earned)+'–'+fmt(t.max),grade(t.earned)+'–'+grade(t.max)));
+fa.replaceChildren();if(!hasForecast)notice(fa,'No projections entered. '+t.blanks.length+' ungraded item(s) remain. Enter projected scores to calculate a forecast.');else if(t.blanks.length)notice(fa,'Partial forecast: '+t.blanks.length+' ungraded item(s) have no projection. Blank projections contribute 0 to this scenario only; they are not actual zeros.');
 ti.replaceChildren();const need=state.target*SCALE-t.earned, gap=state.target*SCALE-t.total, reqEC=Math.max(0,need-t.projectedRegular);{const feasibility=exactTarget(t,state.target),impossible=feasibility.kind==='high'||feasibility.kind==='low';
- const msg=impossible||feasibility.kind==='met'?feasibility.text:gap<=0?'Your projected scores meet or exceed your target grade.':'You need '+fmt(gap)+' additional points beyond this projection to reach '+grade(state.target*SCALE)+'.';
- ti.append(el('p',impossible?'notice target-warning':gap<=0?'ok':'',msg));ti.append(el('p','muted','Extra credit needed with your projected regular scores: '+fmt(reqEC)+(reqEC>t.ecRemaining?' (exceeds remaining extra credit)':'')));
- const dest=$('requirements-target');dest.replaceChildren(el('p',impossible?'notice target-warning':feasibility.kind==='met'?'ok':'muted',feasibility.text));}
+ const msg=targetMessage(t,state.target);
+ ti.append(el('p',impossible?'notice target-warning':hasForecast&&gap<=0?'ok':'',msg));if(hasForecast)ti.append(el('p','muted','Extra credit needed with your projected regular scores: '+fmt(reqEC)+(reqEC>t.ecRemaining?' (exceeds remaining extra credit)':'')));
+ const dest=$('requirements-target');dest.replaceChildren(el('p',impossible?'notice target-warning':feasibility.kind==='met'?'ok':'muted',targetMessage(t,state.target)));}
 const ec=entry('ec'),canEC=ec.actual===null,ecP=ec.projected;const count=$('ec-count');count.disabled=!canEC;$('ec-apply').disabled=!canEC;
 if(!canEC)ecWarning='';if(document.activeElement!==count&&!ecWarning)count.value=canEC&&ecP!==null&&ecP%(3.5*SCALE)===0?String(ecP/(3.5*SCALE)):'';
 $('ec-points').textContent=canEC?(ecP===null?'No extra credit projection entered':fmt(ecP)+' projected points'):'Extra credit already graded: '+fmt(ec.actual)+' points';
 $('ec-warning').textContent=ecWarning;$('ec-warning').hidden=!ecWarning;count.setAttribute('aria-invalid',ecWarning?'true':'false');count.setCustomValidity(ecWarning);
 const req=Math.max(0,state.target*SCALE-t.earned-t.projectedRegular);
-$('ec-needed').textContent=!canEC?'No further extra credit is available in this scenario.':req>105*SCALE?'Extra credit alone cannot close the gap to your target grade with the current regular projections.':'To reach '+grade(state.target*SCALE)+' with current regular projections: '+Math.ceil(req/(3.5*SCALE))+' correct extra credit question(s) in total ('+fmt(Math.ceil(req/(3.5*SCALE))*3.5*SCALE)+' points).';
+$('ec-needed').textContent=!canEC?'No further extra credit is available in this scenario.':req>105*SCALE?'Extra credit alone cannot close the gap to your target grade with the current regular projections.':'To reach '+grade(state.target*SCALE)+' with current regular projections (unspecified regular scores count as zero): '+Math.ceil(req/(3.5*SCALE))+' fully correct question equivalents (partial credit may also contribute) ('+fmt(Math.ceil(req/(3.5*SCALE))*3.5*SCALE)+' points).';
 const tbody=$('requirements');tbody.replaceChildren();for(const n of [900,800,700,600]){const need=Math.max(0,n*SCALE-t.earned),tr=el('tr');const f=exactTarget(t,n);for(const [i,val] of [grade(n*SCALE)+' · '+n+(f.kind==='high'?' — unattainable':f.kind==='low'?' — already exceeded':f.kind==='met'?' — secured':''),fmt(need),avgReq(need,t.remaining+t.ecRemaining),avgReq(need,t.remaining),avgReq(Math.max(0,need-t.ecRemaining),t.remaining)].entries()){const cell=el(i===0?'th':'td','',val);if(i===0)cell.scope='row';tr.append(cell)}tbody.append(tr)}
 }
 function setECWarning(msg){ecWarning=msg;const c=$('ec-count');$('ec-warning').textContent=msg;$('ec-warning').hidden=!msg;c.setCustomValidity(msg);c.setAttribute('aria-invalid',msg?'true':'false')}
@@ -289,8 +294,13 @@ function printReport(){
  const table=el('table');const head=el('thead'),hr=el('tr');for(const x of ['Assessment','Planning deadline (PT)','Status','Actual points','Projected points'])hr.append(el('th','',x));head.append(hr);table.append(head);const body=el('tbody');
  for(const a of t.all){const e=entry(a.id),r=el('tr');const status=e.actual!==null?(e.locked?'Imported actual':'Actual'):e.status==='submitted'?'Submitted, ungraded':placement(a)==='actual'?'No actual score':'Projected / not graded';for(const x of [a.name,dueText(a.date,a.time)+(a.override?' (individual; original '+dueText(a.original,a.originalTime)+')':''),status,e.actual===null?'—':fmt(e.actual)+' / '+a.max,e.projected===null?'—':fmt(e.projected)+' / '+a.max])r.append(el('td','',x));body.append(r)}
  table.append(body);report.append(table);
- report.append(el('h2','','Current standing and forecast'),el('p','','Actual accumulated points: '+fmt(t.earned)+' / '+fmt(t.den)+' · Current grade: '+grade(t.earned,t.den)+' ('+pct(t.earned,t.den)+')'),el('p','','Remaining regular points: '+fmt(t.remaining)+' · Remaining extra credit: '+fmt(t.ecRemaining)),el('p','','Projected total: '+((t.actual.length||t.ungraded.some(a=>entry(a.id).projected!==null))?fmt(t.total)+' / 1,000 ('+grade(t.total)+')':'—')+' · Maximum possible: '+fmt(t.max)+' ('+grade(t.max)+')'),el('p','','Ungraded items without projections: '+t.blanks.length+'. Blank projections count as zero in the scenario only.'));
- const req=el('table'),rh=el('thead'),rr=el('tr');for(const x of ['Target','Points needed','% of all remaining','No more extra credit','All remaining extra credit'])rr.append(el('th','',x));rh.append(rr);const rb=$('requirements').cloneNode(true);rb.removeAttribute('id');req.append(rh,rb);report.append(el('h2','','Points needed for each grade'),el('p','',exactTarget(t,state.target).text),req);
+ report.append(el('h2','','Current standing and forecast'),el('p','','Actual accumulated points: '+fmt(t.earned)+' / '+fmt(t.den)+' · Current grade: '+grade(t.earned,t.den)+' ('+pct(t.earned,t.den)+')'),el('p','','Remaining regular points: '+fmt(t.remaining)+' · Remaining extra credit: '+fmt(t.ecRemaining)));
+ if(forecastReady(t))report.append(el('p','','Projected regular total: '+fmt(t.regularEarned+t.projectedRegular)+' / 1,000 · Actual + projected extra credit: '+fmt(t.earned-t.regularEarned+t.projected-t.projectedRegular)));
+ report.append(el('p','',forecastText(t)),el('p','','Maximum without further extra credit: '+maxRegularText(t)+' · With full remaining extra credit: '+fmt(t.max)+' ('+grade(t.max)+')'));
+ if(!forecastReady(t))report.append(el('p','','No projections entered; '+t.blanks.length+' ungraded items. Possible final range: '+fmt(t.earned)+'–'+fmt(t.max)+' ('+grade(t.earned)+'–'+grade(t.max)+').'));
+ else if(t.blanks.length)report.append(el('p','','Ungraded items without projections: '+t.blanks.length+'. Blank projections count as zero in this scenario only.'));
+
+ const req=el('table'),rh=el('thead'),rr=el('tr');for(const x of ['Target grade','Additional points','% of all remaining','No further extra credit','Full remaining extra credit'])rr.append(el('th','',x));rh.append(rr);const rb=$('requirements').cloneNode(true);rb.removeAttribute('id');req.append(rh,rb);report.append(el('h2','','Points needed for each grade'),el('p','',targetMessage(t,state.target)),req,el('p','print-explanation','Combined percentage uses remaining regular + extra credit points. Last two columns show required averages on remaining regular coursework. Minimum percentages round upward; letter grades never round.'));
  const note=el('div','print-disclaimer');note.append(el('strong','','PLANNING TOOL ONLY — NOT AN OFFICIAL GRADE REPORT'),el('p','',$('disclaimer-text').textContent),el('p','','This report contains educational grade information. Store or dispose of it securely.'));report.append(note);
 }
 function clearSession(message=''){
