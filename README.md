@@ -1,4 +1,4 @@
-# OLED / EGLC 734 Final Grade Calculator — Fall 2026 (v4.4)
+# OLED / EGLC 734 Final Grade Calculator — Fall 2026 (v4.41)
 
 A self-contained HTML grade planning tool. All grade calculations and file parsing take place in the browser. This package contains no student records.
 
