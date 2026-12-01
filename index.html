@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>734 | Final grade calculator</title>
+<style>
+:root{color-scheme:light;--ink:#182b3d;--muted:#526477;--line:#dce3e9;--paper:#fff;--bg:#f3f6f9;--accent:#155d76;--soft:#eaf3f5;--warn:#8a4a13;--green:#24674e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1040px;margin:auto;padding:32px 20px 64px}header{padding:0 2px 20px}h1{font-size:clamp(27px,4vw,40px);letter-spacing:-.035em;line-height:1.15;margin:6px 0 8px}h2{font-size:20px;margin:0 0 5px;letter-spacing:-.015em}h3{font-size:16px;margin:0}p{margin:6px 0 12px}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:700;text-transform:uppercase;color:var(--accent)}.muted,small{color:var(--muted)}section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}label{font-weight:600;display:block}input,select,button{font:inherit;color:inherit}input[type=date],input[type=number],select{border:1px solid #aabac6;background:#fff;border-radius:7px;padding:8px 9px;min-width:0}input[type=date],select{width:100%}input[type=range]{accent-color:var(--accent);width:100%;margin:6px 0}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;vertical-align:middle}button,.file-button{cursor:pointer;border:1px solid #aabac6;border-radius:7px;background:white;padding:8px 12px;font-weight:600;display:inline-block}button.primary,.file-button{background:var(--accent);border-color:var(--accent);color:white}button:hover{background:var(--soft)}button.primary:hover,.file-button:hover{background:#11495d}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #77b5d0;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.file-button input{position:absolute;opacity:0;width:1px;height:1px}.file-button:focus-within{outline:3px solid #77b5d0;outline-offset:2px}.check{font-weight:500;display:flex;gap:6px;align-items:center}.assessment{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(130px,.9fr) minmax(150px,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:13px 0}.assessment:first-child{border-top:0}.assessment h3+small,.assessment h3+small+small{display:block}.assessment .score-entry{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.score-entry input[type=number]{width:100px}.range-display{font-variant-numeric:tabular-nums;font-weight:600}.actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.actions button{font-size:12px;padding:5px 8px}.actions .check{font-size:12px}.status{font-size:12px;display:inline-block;margin:3px 0;color:var(--muted)}.pending{color:#80500e}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}.metric{border:1px solid var(--line);border-radius:9px;padding:12px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;font-size:clamp(19px,3vw,28px);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.bar{display:flex;height:13px;border-radius:8px;overflow:hidden;background:#e2e9ef;margin:14px 0 8px}.bar div{height:100%}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}.notice{padding:10px 12px;border-left:3px solid #be8a49;background:#fff8eb;color:#71440b;margin:10px 0;border-radius:4px}.ok{color:var(--green)}.error{color:#982b32}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted);white-space:normal}summary{cursor:pointer;font-weight:600}details{margin:10px 0}footer{font-size:13px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}[hidden]{display:none!important}
+@media(max-width:620px){main{padding:20px 10px}section{padding:15px}.assessment{grid-template-columns:1fr 1fr}.assessment .actions{grid-column:1/-1}.assessment .range{grid-column:1/-1}.metrics{gap:8px}.metric{padding:10px}.score-entry input[type=number]{width:85px}th,td{padding:8px 5px}}
+#print-report{display:none}
+input:disabled{opacity:1;color:var(--ink);background:#edf2f5;cursor:not-allowed}
+input[type=range]:disabled{opacity:.65}
+.disclaimer{border-top:2px solid var(--accent);padding-top:12px}
+@page{size:letter;margin:.45in}
+@media print{
+body{background:white;color:#172331;font:10pt/1.35 system-ui,sans-serif}
+main{display:none!important}#print-report{display:block;padding:0;margin:0}
+#print-report h1{font-size:21pt;margin:0 0 4pt}#print-report h2{font-size:12pt;margin:9pt 0 3pt}
+#print-report p{margin:3pt 0 5pt}#print-report table{font-size:9pt}
+#print-report th,#print-report td{padding:2pt 5pt;white-space:normal}
+#print-report tr{break-inside:avoid}#print-report thead{display:table-header-group}
+#print-report .print-disclaimer{border:1.5pt solid #263e50;padding:6pt;margin-top:7pt;break-inside:avoid;font-size:9pt}
+#print-report .print-stamp{font-size:10pt;font-weight:700}
+}
+ 
+.skip-link{position:absolute;left:10px;top:-100px;padding:12px;background:#fff;color:#182b3d;z-index:10}.skip-link:focus{top:10px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #155d76;outline-offset:3px}
+.actions button{min-height:36px;padding:7px 10px}.actions .check{min-height:36px}.actions input[type=checkbox]{width:20px;height:20px}.actions small{font-size:12px}
+.deadline-controls{grid-column:1/-1;margin:0}.deadline-controls label{font-size:13px}.deadline-controls input[type=date],.deadline-controls input[type=time]{width:auto;max-width:100%;min-height:36px}.deadline-controls input[type=time]{border:1px solid #8295a5;border-radius:7px;padding:6px}
+fieldset{border:1px solid #aabac6;border-radius:9px;padding:12px;margin:14px 0}legend{font-weight:700;padding:0 5px}#ec-count{width:85px}#ec-points{font-weight:600}
+input[type=date],input[type=number],select,button,.file-button{border-color:#8295a5}
+@media(max-width:400px){.assessment{grid-template-columns:1fr}.assessment .actions{grid-column:1}.metrics{grid-template-columns:1fr}.score-entry input[type=number]{width:105px}}
+@media print{.skip-link,#live-summary{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#setup">Skip to calculator</a><main>
+<header><div class="eyebrow">OLED / EGLC 734 · Fall 2026</div><h1>Final grade calculator</h1><p class="muted">Plan your remaining coursework using actual points, not Canvas's interim weighted grade. 1,000 regular points + up to 105 extra credit points.</p></header>
+<p id="startup-note" class="notice" role="status"><strong>Interactive calculator not loaded.</strong> If you are viewing this in Canvas or Digital Campus Files, download the HTML file and open it in your browser, or use the hosted calculator link supplied by your instructor. The LMS file preview may block JavaScript. The calculator cannot run until opened in a browser that permits scripts.</p><section id="setup" tabindex="-1"><h2>Set up your calculator</h2>
+<div class="settings">
+<label>Course section<select id="section" autocomplete="off"><option value="25">OLED 734.25HY</option><option value="26">OLED 734.26HY</option><option value="27">EGLC 734.27HY</option></select></label>
+<label>As-of date (Pacific)<input id="date" type="date" autocomplete="off"></label>
+<label>Target final grade<select id="target" autocomplete="off"><option value="900">A · 900 points</option><option value="800" selected>B · 800 points</option><option value="700">C · 700 points</option><option value="600">D · 600 points</option></select></label>
+<label>Score entry<select id="mode" autocomplete="off"><option value="both">Numeric field + slider</option><option value="number">Numeric field only</option><option value="slider">Slider only</option></select></label>
+</div>
+<p class="muted"><small>Due dates determine the default position of blank assessments. Deadline overrides include date and time for reference; the as-of selector classifies by calendar date, not time of day. Entered actual scores stay above the current-grade summary. Items due today remain projected unless graded. The calendar shows original section deadlines (8 a.m. Pacific, or 11:59 p.m. on December 18). Use individual deadline and status controls for approved extensions or early grading. No reason for an extension is requested.</small></p>
+<p class="muted"><small>Privacy: entries are held only in this open page. No scores or settings are saved by the calculator. Leaving, closing, or reloading clears the session; use Clear all scores now before stepping away from a shared device.</small></p>
+</section>
+<section id="import-section">
+<h2>Import your own grades <small>(optional)</small></h2>
+<p>Choose a personal, single-student Canvas / Digital Campus CSV or the blank Excel (.xlsx) template. Files are read locally in your browser, not uploaded to a server. Column order does not matter.</p>
+<div class="row"><label class="file-button">Choose grade file<input id="file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Choose your personal grade file (Excel or CSV)"></label><button id="template">Download blank Excel template</button></div>
+<p id="import-message" role="status" aria-live="polite" class="muted">Only your own records, please. Entire class exports are rejected.</p>
+<details><summary>How to get your scores</summary><p>Open your course's Grades page and enter the points shown, not percentages or What-If values. If your institution provides a personal CSV, import it here. If not, type scores directly or fill in the downloadable Excel template and save as .xlsx. Assessment and Points Possible are protected in the Excel template. Edit only Score and Status. Do not add names, IDs, or extra columns. Enter only actual earned points in Score; leave it blank if ungraded. Choose a Status from the dropdown (or leave blank to use the score or due date). Do not change the Points Possible values.</p><p>Only recognized current assessments are retained. For LMS CSV exports, names, IDs, notes, old assignments, exercises, and aggregate/weighted-score columns are ignored. The Excel template must contain exactly the four original columns and all 15 assessment rows; extra columns, sheets, formulas, incorrect point maxima, and nonnumeric scores are rejected. The original selected file is not modified; its metadata and identifiers are not copied into calculator state. A blank is not zero. A CSV does not reliably indicate submission status; mark submitted work manually. The Excel template can specify submission status. Excused scores are not expected in this course; an unexpected nonnumeric grade such as EX will stop the import so you can verify your file.</p><p>Importing replaces the calculator's score entries and projections after confirmation if any exist. All numeric imported scores, including zero, become locked actual grades. To correct an import, select a corrected personal file or clear the calculator and enter scores manually. Import only official earned scores, not What-If scores. Always check imported numbers against the Grades page.</p></details>
+</section>
+<section><h2>1. Actual scores on prior coursework</h2><p class="muted">Enter the points you have actually received. Blank prior items are excluded from the current denominator; enter 0 only if it is an actual grade. Move ungraded or extended work to projections.</p><div id="actual-list"></div></section>
+<section aria-labelledby="current-title"><h2 id="current-title">2. Current accumulated points</h2>
+<div id="current" class="metrics"></div><div id="current-alert"></div>
+<div class="bar" id="progress" role="img" aria-label="Regular points earned, not earned, and remaining"></div>
+<div class="legend"><span><i class="dot" style="background:#39765f"></i>Regular points earned</span><span><i class="dot" style="background:#b7bec6"></i>Points not earned</span><span><i class="dot" style="background:#7ca7c3"></i>Remaining regular points</span></div>
+<p class="muted"><small>Current letter grade uses the percentage of graded regular points, plus actual extra credit in the numerator. It is an interim planning measure, not an official final grade or a guarantee of program standing.</small></p>
+</section>
+<section><h2>3. Projected scores on remaining coursework</h2><p class="muted">Mark submitted-but-ungraded items using the checkbox. Projections stay separate from actual scores; changing the date will never convert a projection into an actual grade.</p>
+<div id="project-list"></div>
+<fieldset id="ec-calc"><legend>Extra credit question calculator</legend><p id="ec-help" class="muted">30 questions × 3.5 points = 105 possible extra credit points. Select how many questions you expect to answer correctly. This updates only the extra credit projection.</p><div class="row"><label for="ec-count">Correct answers (0–30)</label><input id="ec-count" type="number" min="0" max="30" step="1" autocomplete="off" aria-describedby="ec-help"><button id="ec-apply" type="button">Apply to projection</button><span id="ec-points" role="status" aria-live="polite"></span></div><p id="ec-needed" class="muted"></p></fieldset>
+<div class="row" style="margin-top:12px"><span class="muted">Set projected regular scores to:</span><div id="presets" class="row"></div></div>
+<p class="muted"><small>Presets affect only regular items shown in this section. Extra credit remains separate.</small></p>
+</section>
+<section><h2>4. Projected final course grade</h2><div id="forecast" class="metrics"></div><div id="forecast-alert"></div><div id="target-info"></div><p class="muted"><small><strong>Academic standing:</strong> A mathematically attainable course letter grade does not necessarily satisfy graduate academic progression requirements. Confirm applicable requirements with your academic advisor.</small></p></section>
+<section><h2>5. What do I need to earn?</h2><p class="muted">Requirements based on actual grades only. The combined column includes regular and extra credit points; the last two columns show the regular coursework average with no further or full remaining extra credit.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Grade requirements table, scroll horizontally if needed"><table><thead><tr><th scope="col">Final grade</th><th scope="col">Additional points</th><th scope="col">% of all remaining points (incl. extra credit)</th><th scope="col">No further extra credit</th><th scope="col">All remaining extra credit</th></tr></thead><tbody id="requirements"></tbody></table></div>
+<p class="muted"><small>Required averages are rounded upward to two decimal places for planning. Final letter grades use exact entered point totals, without rounding. Numeric entry accepts up to six decimal places.</small></p></section>
+<section><h2>6. Print or clear your plan</h2><div class="row"><button id="print">Print / save PDF</button><button id="reset">Clear all scores now</button></div><p class="muted"><small>Printed or saved reports contain grades. Keep them private; the calculator cannot delete your downloaded PDFs, original grade file, print history, or other copies.</small></p><p id="action-msg" role="status" aria-live="polite" class="muted"></p></section>
+<footer class="disclaimer"><p id="disclaimer-text"><strong>Planning tool only.</strong> This calculator is not an official grade report, does not determine eligibility for accommodations or extensions, and does not guarantee a final grade. Final course letter grades are based on actual cumulative points earned against the 1,000-point grading scale, plus applicable extra credit; no rounding is used to determine final letter grades. Confirm official scores and individual deadlines in Digital Campus / Canvas or with your instructor. Mathematical attainability of a letter grade is distinct from satisfying graduate academic progression requirements; a course letter grade shown here does not establish satisfactory academic standing, credit toward the degree, or eligibility to progress in the EdD program. Consult the applicable program and university policies and your academic advisor.</p><p>No course login, analytics, tracking scripts, or server-side score storage are used by this page. A web host may still log ordinary page visits. Files selected here are never sent over the network. The calculator does not save grades or identifiers in browser storage. Browser, device, print, and download history are outside its control.</p></footer>
+</main>
+<div id="live-summary" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div><article id="print-report" aria-label="Printable grade planning report"></article>
+<script>
+'use strict';
+const SCALE=1000000, KEY='oled734-grade-calculator-v2-fall2026';
+const BASE=[
+['q1','Quiz 1',25,'2026-09-14'],['a1','Activity 1',50,'2026-09-21'],
+['q2','Quiz 2',25,'2026-09-28'],['a2','Activity 2',50,'2026-10-05'],
+['q3','Quiz 3',25,'2026-10-12'],['a3','Activity 3',50,'2026-10-19'],
+['q4','Quiz 4',25,'2026-10-26'],['a4','Activity 4',50,'2026-11-02'],
+['q5','Quiz 5',25,'2026-11-09'],['a5','Activity 5',50,'2026-11-16'],
+['q6','Quiz 6',25,'2026-11-23'],['a6','Activity 6',50,'2026-11-30'],
+['a7','Activity 7: Executive Portfolio',200,'2026-12-18'],['exam','Final Exam',350,'2026-12-18'],['ec','Extra Credit',105,'2026-12-18']];
+const $=id=>document.getElementById(id);
+const today=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=t=>p.find(x=>x.type===t).value;return `${v('year')}-${v('month')}-${v('day')}`};
+const fresh=()=>({section:'25',target:800,mode:'both',items:{},deadlines:{}});
+let state=fresh(), date=today(), importEpoch=0;
+const items=()=>BASE.map(([id,name,max,d])=>{const original=state.section==='26'&&id==='a4'?'2026-11-03':state.section==='27'&&id==='a5'?'2026-11-18':d, originalTime=d==='2026-12-18'?'23:59':'08:00', override=state.deadlines[id];return {id,name,max,original,originalTime,date:override?.date||original,time:override?.time||originalTime,override:!!override}});
+function dueText(d,t){const [hh,mm]=t.split(':').map(Number);return d+' '+(hh%12||12)+':'+String(mm).padStart(2,'0')+' '+(hh<12?'a.m.':'p.m.')+' PT'}
+function dateValid(v){return /^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v}
+function focusRow(id,action){const r=$('row-'+id);if(!r)return;const b=r.querySelector('[data-action="'+action+'"]')||r.querySelector('h3');b?.focus({preventScroll:false})}
+function announce(){const t=totals();$('live-summary').textContent='Current '+fmt(t.earned)+' of '+fmt(t.den)+' points, grade '+grade(t.earned,t.den)+'. Projected '+fmt(t.total)+' points, grade '+grade(t.total)+'.'}
+
+const entry=id=>state.items[id]||(state.items[id]={actual:null,projected:null,status:'auto',locked:false});
+const validUnits=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max*SCALE;
+function units(text,max){const s=String(text).trim();if(!/^(?:\d+(?:\.\d{0,6})?|\.\d{1,6})$/.test(s))return null;const [a,b='']=s.split('.');const u=Number(a||0)*SCALE+Number(b.padEnd(6,'0'));return validUnits(u,max)?u:null}
+function fmt(u){return (u/SCALE).toLocaleString('en-US',{maximumFractionDigits:6,useGrouping:false})}
+function pct(n,d){return d?((n/d)*100).toFixed(2)+'%':'—'}
+function grade(n,d=1000*SCALE){if(!d)return '—';return n*10>=d*9?'A':n*10>=d*8?'B':n*10>=d*7?'C':n*10>=d*6?'D':'F'}
+function placement(a){const e=entry(a.id);if(e.status==='actual'||e.actual!==null)return 'actual';if(e.status==='submitted'||e.status==='projected'||e.projected!==null)return 'projected';return a.date<date?'actual':'projected'}
+function totals(){const all=items(), actual=all.filter(a=>entry(a.id).actual!==null), ungraded=all.filter(a=>entry(a.id).actual===null);
+const earned=actual.reduce((s,a)=>s+entry(a.id).actual,0), regularEarned=actual.filter(a=>a.id!=='ec').reduce((s,a)=>s+entry(a.id).actual,0), den=actual.filter(a=>a.id!=='ec').reduce((s,a)=>s+a.max*SCALE,0), remaining=ungraded.filter(a=>a.id!=='ec').reduce((s,a)=>s+a.max*SCALE,0), ecRemaining=ungraded.some(a=>a.id==='ec')?105*SCALE:0, projected=ungraded.reduce((s,a)=>s+(entry(a.id).projected??0),0), projectedRegular=ungraded.filter(a=>a.id!=='ec').reduce((s,a)=>s+(entry(a.id).projected??0),0), blanks=ungraded.filter(a=>entry(a.id).projected===null);
+return {all,actual,ungraded,earned,regularEarned,den,remaining,ecRemaining,projected,projectedRegular,blanks,total:earned+projected,max:earned+remaining+ecRemaining}}
+// Remove only the known legacy opt-in key; never read or save grade data.
+function removeLegacySaved(){try{localStorage.removeItem(KEY)}catch{}}
+function syncSetup(){$('section').value=state.section;$('date').value=date;$('target').value=String(state.target);$('mode').value=state.mode}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function button(txt,fn){const b=el('button','',txt);b.type='button';b.addEventListener('click',fn);return b}
+function transition(a,status){const e=entry(a.id);if(e.locked)return;if(e.actual!==null&&status!=='actual'){if(!confirm('Remove this actual score from the current grade and return the item to planning?'))return;e.actual=null}if(status==='actual'||status==='auto')e.projected=null;e.status=status;render();focusRow(a.id,status==='submitted'?'submitted':'move');announce()}
+function assessmentRow(a,side){const e=entry(a.id),isAct=side==='actual',locked=!!e.locked,key=isAct?'actual':'projected';
+const r=el('div','assessment');r.id='row-'+a.id;const l=el('div'),heading=el('h3','',a.name);heading.tabIndex=-1;l.append(heading,el('small','', (a.override?'Individual planning deadline: ':'Due: ')+dueText(a.date,a.time)+' · '+a.max+' points'));if(a.override)l.append(el('small','','Original: '+dueText(a.original,a.originalTime)));const tag=el('div','status'+(e.status==='submitted'?' pending':''),locked?'Imported actual grade · locked':e.status==='submitted'?'Submitted · awaiting grade':isAct?(e.actual===null?'Actual score not entered':'Graded'):'Projection only');l.append(tag);r.append(l);
+const s=el('div','score-entry');let number=null,range=null,display=null;
+const update=(v,source)=>{if(locked)return;e[key]=v;if(isAct){e.status='actual';e.projected=null}else if(e.status!=='submitted'){e.status='projected'}if(number&&source!=='number')number.value=v===null?'':fmt(v);if(range&&source!=='range')range.value=v===null?0:v/SCALE;if(display)display.textContent=v===null?'—':fmt(v);if(isAct)tag.textContent=v===null?'Actual score not entered':'Graded';summaries()};
+if(state.mode!=='slider'){number=el('input');number.type='number';number.min='0';number.max=String(a.max);number.step='any';number.autocomplete='off';number.disabled=locked;number.placeholder='—';number.setAttribute('aria-label',a.name+' '+key+' points');number.value=e[key]===null?'':fmt(e[key]);number.addEventListener('input',()=>{if(number.validity.badInput){number.setCustomValidity('Enter a number.');return}const v=number.value===''?null:units(number.value,a.max);if(v===null&&number.value!==''){number.setCustomValidity('Enter points from 0 to '+a.max+' with up to six decimal places.');number.reportValidity();return}number.setCustomValidity('');update(v,'number')});number.addEventListener('change',announce);number.addEventListener('blur',()=>{if(!number.validity.valid){number.value=e[key]===null?'':fmt(e[key]);number.setCustomValidity('')}});s.append(number)}
+else{display=el('span','range-display',e[key]===null?'—':fmt(e[key]));s.append(display)}s.append(el('small','','/ '+a.max));if(state.mode!=='number'){range=el('input');range.type='range';range.min='0';range.max=String(a.max);range.step=locked?'any':a.id==='ec'&&!isAct?'3.5':'0.25';range.disabled=locked;range.value=e[key]===null?0:e[key]/SCALE;range.setAttribute('aria-label',a.name+' '+key+' score slider');range.addEventListener('input',()=>update(Math.round(Number(range.value)*SCALE),'range'));range.addEventListener('change',announce);s.append(range)}if(!locked){if(state.mode==='slider')s.append(button('Set 0',()=>{update(0,'zero');announce()}));s.append(button('Clear',()=>{update(null,'clear');if(!isAct)tag.textContent=e.status==='submitted'?'Submitted · awaiting grade':'Projection only';announce()}));}
+r.append(s);
+const actions=el('div','actions');
+if(locked){actions.append(el('small','','Locked from imported file. Reimport corrected grades or clear the calculator to change.'))}
+else{const ck=el('input');ck.type='checkbox';ck.dataset.action='submitted';ck.checked=e.status==='submitted';ck.setAttribute('aria-label',a.name+' submitted but not graded');ck.addEventListener('change',()=>{if(ck.checked)transition(a,'submitted');else transition(a,'projected');if(e.actual!==null)ck.checked=false});const lab=el('label','check');lab.append(ck,document.createTextNode('Submitted, not graded'));actions.append(lab);const mv=button(isAct?'Move to projected':'Enter actual grade',()=>transition(a,isAct?'projected':'actual'));mv.dataset.action='move';actions.append(mv);if(e.status!=='auto')actions.append(button('Use due date',()=>{if(e.actual!==null){if(!confirm('Clear actual score and use due-date placement?'))return;e.actual=null}transition(a,'auto')}))}
+r.append(actions);
+for(const b of r.querySelectorAll('button'))b.setAttribute('aria-label',a.name+': '+b.textContent);
+if(!locked&&e.actual===null){const dt=el('details','deadline-controls');dt.append(el('summary','',a.override?'Change individual deadline':'Set individual deadline'));const group=el('div','row');const dl=el('label','','Date (Pacific) '),di=el('input');di.type='date';di.value=a.date;di.autocomplete='off';di.setAttribute('aria-label',a.name+' individual deadline date');dl.append(di);const tl=el('label','','Time (Pacific) '),tm=el('input');tm.type='time';tm.value=a.time;tm.autocomplete='off';tm.setAttribute('aria-label',a.name+' individual deadline time');tl.append(tm);const apply=button('Apply deadline',()=>{if(!dateValid(di.value)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(tm.value)){if(!di.checkValidity())di.reportValidity();else tm.reportValidity();return}state.deadlines[a.id]={date:di.value,time:tm.value};render();focusRow(a.id,'deadline');announce()});const reset=button('Restore original',()=>{delete state.deadlines[a.id];render();focusRow(a.id,'deadline');announce()});dt.firstChild.dataset.action='deadline';dt.firstChild.setAttribute('aria-label',a.name+': '+dt.firstChild.textContent);apply.setAttribute('aria-label',a.name+': Apply deadline');reset.setAttribute('aria-label',a.name+': Restore original deadline');di.required=true;tm.required=true;group.append(dl,tl,apply,reset);dt.append(group,el('small','','Planning only. Enter an approved individual deadline; this does not change LMS deadlines. Date-based placement applies to blank items using due-date status.'));r.append(dt)}
+return r}
+function metric(label,value,sub){const d=el('div','metric');d.append(el('span','',label),el('strong','',value));if(sub)d.append(el('span','',sub));return d}
+function notice(parent,text){parent.append(el('div','notice',text))}
+function avgReq(n,d){if(n<=0)return '0%';if(n>d||!d)return 'Not possible';return (Math.ceil(n*10000/d)/100).toFixed(2)+'%'}
+function summaries(){const t=totals(),cur=$('current'),ca=$('current-alert'),fo=$('forecast'),fa=$('forecast-alert'),ti=$('target-info'),hasForecast=t.actual.length>0||t.ungraded.some(a=>entry(a.id).projected!==null);cur.replaceChildren(metric('Actual accumulated points',fmt(t.earned)+' / '+fmt(t.den)),metric('Current letter grade',grade(t.earned,t.den),pct(t.earned,t.den)),metric('Regular points remaining',fmt(t.remaining)),metric('Extra credit remaining',fmt(t.ecRemaining)));ca.replaceChildren();
+const priorBlank=t.ungraded.filter(a=>placement(a)==='actual');if(priorBlank.length)notice(ca,priorBlank.length+' prior item(s) have no actual grade. They are excluded from the current denominator and counted as available points for planning. Move them to projected to model a score.');
+
+const bar=$('progress');bar.replaceChildren();for(const [n,c] of [[t.regularEarned,'#39765f'],[t.den-t.regularEarned,'#b7bec6'],[t.remaining,'#7ca7c3'],[Math.max(0,1000*SCALE-t.den-t.remaining),'#f2d0a1']]){const d=el('div');d.style.width=(n/(1000*SCALE)*100)+'%';d.style.background=c;bar.append(d)}
+fo.replaceChildren(metric('Projected total',!hasForecast?'—':fmt(t.total)+' / 1000',!hasForecast?'':pct(t.total,1000*SCALE)),metric('Projected final letter grade',!hasForecast?'—':grade(t.total)),metric('Maximum possible final points',fmt(t.max),grade(t.max)),metric('Projected additional points',fmt(t.projected)));
+fa.replaceChildren();if(!hasForecast)notice(fa,'Enter actual scores or projections to begin a forecast.');else if(t.blanks.length)notice(fa,'Partial forecast: '+t.blanks.length+' ungraded item(s) have no projection. Blank projections contribute 0 to this scenario only; they are not actual zeros.');
+ti.replaceChildren();const need=state.target*SCALE-t.earned, gap=state.target*SCALE-t.total, reqEC=Math.max(0,need-t.projectedRegular);{const msg=need<=0?'Your target grade has been reached on actual scores entered.':gap<=0?'Your projected scores meet your target grade.':state.target*SCALE>t.max?'This target is not mathematically attainable with the scores entered.':'You need '+fmt(gap)+' additional points beyond this projection to reach '+grade(state.target*SCALE)+'.';ti.append(el('p',gap<=0?'ok':'',msg));ti.append(el('p','muted','Extra credit needed with your projected regular scores: '+fmt(reqEC)+(reqEC>t.ecRemaining?' (exceeds remaining extra credit)':'')));}
+const ec=entry('ec'),canEC=ec.actual===null,ecP=ec.projected;const count=$('ec-count');count.disabled=!canEC;$('ec-apply').disabled=!canEC;
+if(document.activeElement!==count)count.value=canEC&&ecP!==null&&ecP%(3.5*SCALE)===0?String(ecP/(3.5*SCALE)):'';
+$('ec-points').textContent=canEC?(ecP===null?'No extra credit projection entered':fmt(ecP)+' projected points'):'Extra credit already graded: '+fmt(ec.actual)+' points';
+const req=Math.max(0,state.target*SCALE-t.earned-t.projectedRegular);
+$('ec-needed').textContent=!canEC?'No further extra credit is available in this scenario.':req>105*SCALE?'Extra credit alone cannot close the gap to your target grade with the current regular projections.':'To reach '+grade(state.target*SCALE)+' with current regular projections: '+Math.ceil(req/(3.5*SCALE))+' correct extra credit question(s) in total ('+fmt(Math.ceil(req/(3.5*SCALE))*3.5*SCALE)+' points).';
+const tbody=$('requirements');tbody.replaceChildren();for(const n of [900,800,700,600]){const need=Math.max(0,n*SCALE-t.earned),tr=el('tr');for(const [i,val] of [grade(n*SCALE)+' · '+n,fmt(need),avgReq(need,t.remaining+t.ecRemaining),avgReq(need,t.remaining),avgReq(Math.max(0,need-t.ecRemaining),t.remaining)].entries()){const cell=el(i===0?'th':'td','',val);if(i===0)cell.scope='row';tr.append(cell)}tbody.append(tr)}
+}
+$('ec-count').addEventListener('input',()=>{const v=$('ec-count').valueAsNumber;$('ec-points').textContent=Number.isInteger(v)&&v>=0&&v<=30?(v*3.5)+' points if applied':'Enter a whole number from 0 to 30.'});
+$('ec-apply').addEventListener('click',()=>{const n=$('ec-count').valueAsNumber,e=entry('ec');if(e.actual!==null)return;if(!Number.isInteger(n)||n<0||n>30){$('ec-count').focus();$('ec-count').reportValidity();return}e.projected=n*3.5*SCALE;if(e.status!=='submitted')e.status='projected';render();announce()});
+function render(){const al=$('actual-list'),pl=$('project-list');al.replaceChildren();pl.replaceChildren();for(const a of items()){const p=placement(a);(p==='actual'?al:pl).append(assessmentRow(a,p))}if(!al.children.length)al.append(el('p','muted','No prior assessments at this date.'));if(!pl.children.length)pl.append(el('p','muted','No assessments in the projection section.'));summaries()}
+function parseCSV(text){const rows=[];let row=[],field='',quoted=false,after=false;const s=text.replace(/^\uFEFF/,'');for(let i=0;i<s.length;i++){const c=s[i];if(quoted){if(c==='"'){if(s[i+1]==='"'){field+='"';i++}else{quoted=false;after=true}}else field+=c;continue}if(c==='"'&&!field&&!after){quoted=true;continue}if(c===','){row.push(field);field='';after=false;continue}if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];field='';after=false;continue}if(after&&c!==' '&&c!=='\t')throw Error('Invalid CSV quoting.');if(!after)field+=c}if(quoted)throw Error('Unclosed quoted field.');row.push(field);if(row.some(v=>v.trim()!==''))rows.push(row);return rows}
+function norm(s){return String(s??'').trim().replace(/\s+/g,' ').replace(/\s*\(\d+\)\s*$/,'').trim().toLowerCase()}
+function identify(s){const n=norm(s);let m=n.match(/^quiz ([1-6])$/);if(m)return 'q'+m[1];m=n.match(/^activity ([1-7])(?:\s*:.*)?$/);if(m)return 'a'+m[1];if(n==='final exam'||n==='final group examination')return 'exam';if(n==='extra credit items'||n==='extra credit')return 'ec';return null}
+function sectionOf(s){const m=String(s??'').match(/(?:OLED|EGLC)[\s-]*734[.\s-]*(25|26|27)(?:HY)?\b/i);return m?m[1]:null}
+function readScore(raw,max){const s=String(raw??'').trim();if(!s||s==='-'||s==='—'||s.toLowerCase()==='ungraded')return {actual:null,projected:null,status:'auto'};if(/^ex(?:cused)?$/i.test(s))throw Error('Unexpected EX / excused grade. No scores imported. Verify your personal file and contact your instructor if needed.');const u=units(s,max);if(u===null)throw Error('A recognized assessment has an invalid or out-of-range point value. Check that scores are points, not percentages, and use no more than six decimal places.');return {actual:u,projected:null,status:'actual',locked:true}}
+
+// Read only required Open XML parts from a bounded XLSX ZIP. No workbook metadata,
+// author information, formulas, links, or arbitrary sheet content enter app state.
+async function xlsxParts(buffer){
+ const bytes=new Uint8Array(buffer), v=new DataView(buffer), size=bytes.length;
+ const u16=p=>v.getUint16(p,true),u32=p=>v.getUint32(p,true);
+ let end=-1;for(let p=size-22;p>=Math.max(0,size-65557);p--){if(u32(p)===0x06054b50&&p+22+u16(p+20)===size){end=p;break}}
+ if(end<0||u16(end+4)||u16(end+6)||u16(end+8)!==u16(end+10))throw Error('Invalid or unsupported Excel ZIP file.');
+ const count=u16(end+10), start=u32(end+16), dirSize=u32(end+12);
+ if(count>300||start+dirSize>end)throw Error('Unsupported Excel ZIP structure.');
+ const dir=new Map(), dec=new TextDecoder('utf-8',{fatal:true});let p=start;
+ for(let i=0;i<count;i++){
+  if(p+46>end||u32(p)!==0x02014b50)throw Error('Invalid Excel directory.');
+  const flags=u16(p+8),method=u16(p+10),compressed=u32(p+20),raw=u32(p+24),n=u16(p+28),x=u16(p+30),c=u16(p+32),offset=u32(p+42);
+  if(p+46+n+x+c>end)throw Error('Invalid Excel directory entry.');
+  const name=dec.decode(bytes.subarray(p+46,p+46+n));
+  if(dir.has(name))throw Error('Duplicate Excel ZIP entry.');
+  dir.set(name,{flags,method,compressed,raw,offset});p+=46+n+x+c;
+ }
+ let used=0;
+ return async name=>{
+  const e=dir.get(name);if(!e)return null;
+  if(e.flags&1||e.raw>1024*1024||e.compressed>size||used+e.raw>3*1024*1024)throw Error('Excel part is encrypted or exceeds safe limits.');
+  const q=e.offset;if(q+30>start||u32(q)!==0x04034b50)throw Error('Invalid Excel file entry.');
+  const from=q+30+u16(q+26)+u16(q+28);
+  if(from+e.compressed>start)throw Error('Invalid Excel file size.');
+  const body=bytes.slice(from,from+e.compressed);let result;
+  if(e.method===0){result=body}
+  else if(e.method===8){
+   let stream;try{stream=new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate-raw'))}catch{throw Error('This browser cannot open compressed Excel files. Use a current browser or enter scores manually.')}
+   const rd=stream.getReader(), parts=[];let length=0;
+   try{while(true){const {done,value}=await rd.read();if(done)break;length+=value.length;if(length>e.raw||length>1024*1024){await rd.cancel();throw Error('Excel part exceeds safe decompression limits.')}parts.push(value)}}
+   finally{rd.releaseLock()}
+   result=new Uint8Array(length);let at=0;for(const chunk of parts){result.set(chunk,at);at+=chunk.length}
+  }else throw Error('Unsupported Excel compression method.');
+  if(result.length!==e.raw)throw Error('Invalid decompressed Excel part.');
+  used+=result.length;return dec.decode(result);
+ }
+}
+function xmlDoc(text){if(!text||/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('Invalid or unsupported Excel XML.');const d=new DOMParser().parseFromString(text,'application/xml');if(d.getElementsByTagName('parsererror').length)throw Error('Invalid Excel XML.');return d}
+const tags=(node,name)=>Array.from(node.getElementsByTagNameNS('*',name));
+function textRuns(node){return tags(node,'t').map(x=>x.textContent).join('')}
+async function parseXLSX(buffer){
+ const get=await xlsxParts(buffer);
+ const book=xmlDoc(await get('xl/workbook.xml')), sheets=tags(book,'sheet');
+ if(sheets.length!==1||sheets[0].getAttribute('name')!=='Grades')throw Error('Use the original Excel template with exactly one worksheet named Grades.');
+ const relationships=xmlDoc(await get('xl/_rels/workbook.xml.rels'));
+ const rid=sheets[0].getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+ const rel=tags(relationships,'Relationship').find(r=>r.getAttribute('Id')===rid);
+ if(!rel||rel.getAttribute('TargetMode')==='External'||!rel.getAttribute('Type')?.endsWith('/worksheet'))throw Error('Invalid Excel worksheet reference.');
+ const target=rel.getAttribute('Target'), path=target?.startsWith('/')?target.slice(1):'xl/'+target;
+ if(!/^xl\/worksheets\/[A-Za-z0-9_.-]+\.xml$/.test(path))throw Error('Unsupported Excel worksheet path.');
+ const sheet=xmlDoc(await get(path));const ss=await get('xl/sharedStrings.xml');const strings=ss?tags(xmlDoc(ss),'si').map(textRuns):[];
+ if(tags(sheet,'f').length||tags(sheet,'mergeCell').length)throw Error('Formulas and merged cells are not permitted in the grade template.');
+ const matrix=Array.from({length:16},()=>Array.from({length:4},()=>({value:'',numeric:false}))),seen=new Set();
+ for(const c of tags(sheet,'c')){
+  const addr=c.getAttribute('r')||'', m=/^([A-D])([1-9]\d*)$/.exec(addr);
+  if(!m||Number(m[2])>16)throw Error('Extra columns or rows are not permitted. Use the original four-column, 15-assessment template.');
+  if(seen.has(addr))throw Error('Duplicate Excel cell.');seen.add(addr);
+  const type=c.getAttribute('t')||'n',raw=tags(c,'v')[0]?.textContent??'';
+  let value=raw,numeric=false;
+  if(type==='s'){if(!/^\d+$/.test(raw)||Number(raw)>=strings.length)throw Error('Invalid Excel shared string.');value=strings[Number(raw)]}
+  else if(type==='inlineStr'){value=textRuns(c)}
+  else if(type==='n'){numeric=raw!=='';if(numeric&&!Number.isFinite(Number(raw)))throw Error('Invalid numeric Excel cell.');}
+  else if(type!=='str')throw Error('Unsupported cell type. Use plain text or numeric values only.');
+  matrix[Number(m[2])-1][m[1].charCodeAt(0)-65]={value,numeric};
+ }
+ return strictTemplate(matrix,true);
+}
+function strictTemplate(matrix,excel=false){
+ const headers=matrix[0].map(c=>norm(c.value)), required=['assessment','score','points possible','status'];
+ if(headers.length!==4||new Set(headers).size!==4||!required.every(x=>headers.includes(x)))throw Error('Template must have exactly these four columns: Assessment, Score, Points Possible, Status.');
+ if(matrix.length!==16)throw Error('Template must include exactly 15 assessment rows.');
+ const idx=Object.fromEntries(required.map(x=>[x,headers.indexOf(x)])), out={}, allowed=['','graded','submitted - not graded','not submitted'];
+ for(const row of matrix.slice(1)){
+  if(row.length!==4)throw Error('Extra or missing columns are not permitted in the template.');
+  const get=k=>row[idx[k]], id=identify(get('assessment').value);
+  const a=BASE.find(b=>b[0]===id);
+  if(!a||out[id])throw Error('Unrecognized or duplicate assessment in template.');
+  const possible=get('points possible'), scoreCell=get('score'), status=norm(get('status').value);
+  if((excel&&!possible.numeric)||units(possible.value,a[2])!==a[2]*SCALE)throw Error('Points Possible must be the original numeric value for '+a[1]+'.');
+  if(!allowed.includes(status))throw Error('Invalid Status for '+a[1]+'. Use the listed dropdown choices.');
+  const raw=String(scoreCell.value).trim();
+  if(raw&&(excel&&!scoreCell.numeric||units(raw,a[2])===null))throw Error('Score must be numeric and in range for '+a[1]+'.');
+  if(status==='graded'&&!raw)throw Error('Graded status requires an actual numeric score for '+a[1]+'.');
+  if(raw&&(status==='submitted - not graded'||status==='not submitted'))throw Error('A numeric score conflicts with the ungraded status for '+a[1]+'.');
+  const e=readScore(raw,a[2]);
+  if(!raw&&status==='submitted - not graded')e.status='submitted';
+  else if(!raw&&status==='not submitted')e.status='projected';
+  out[id]=e;
+ }
+ return {items:out,section:null,matched:15,numeric:Object.values(out).filter(e=>e.actual!==null).length};
+}
+
+function parseImport(text){const rows=parseCSV(text);if(rows.length<2)throw Error('No score rows were found.');const h=rows[0].map(norm),out={};let sec=null, matched=0;const byId=Object.fromEntries(BASE.map(([id,name,max])=>[id,{name,max}]));
+function add(id,raw,possible,status){if(out[id])throw Error('Duplicate recognized assessment. No scores imported.');const a=byId[id];if(String(possible??'').trim()&&units(possible,a.max)!==a.max*SCALE)throw Error('Points possible do not match this course: '+a.name+'.');const e=readScore(raw,a.max);if(String(status??'').trim().toLowerCase()==='submitted'&&e.actual===null)e.status='submitted';out[id]=e;matched++}
+if(h.includes('assessment')&&h.includes('score')){return strictTemplate(rows.map(r=>r.map(value=>({value,numeric:false}))))}
+else{const cols=rows[0].map(identify);if(!cols.some(Boolean))throw Error('No recognized 734 assessment headers. Use the personal template or manual entry.');const studentCol=h.indexOf('student'),secCol=h.indexOf('section');const pp=rows.slice(1).find(r=>studentCol>=0?norm(r[studentCol])==='points possible':r.some((x,i)=>!cols[i]&&norm(x)==='points possible'));const data=rows.slice(1).filter(r=>r!==pp);if(data.length!==1)throw Error('This file has '+data.length+' data rows. Only a single-student export is accepted. Do not upload a cohort roster.');const r=data[0];if(r.length!==rows[0].length)throw Error('The data row has a different number of fields than the header.');if(secCol>=0)sec=sectionOf(r[secCol]);for(let i=0;i<cols.length;i++)if(cols[i])add(cols[i],r[i],pp?.[i])}
+if(!matched)throw Error('No recognized assessment rows.');return {items:out,section:sec,matched,numeric:Object.values(out).filter(e=>e.actual!==null).length}}
+function hasEntries(){return Object.keys(state.deadlines).length>0||Object.values(state.items).some(e=>e.actual!==null||e.projected!==null||e.status!=='auto')}
+$('file').addEventListener('change',async()=>{const f=$('file').files?.[0];if(!f)return;const epoch=++importEpoch;try{if(f.size>2*1024*1024)throw Error('File too large for a personal grade export (2 MB limit).');const ext=f.name.split('.').pop().toLowerCase();if(!['csv','xlsx'].includes(ext))throw Error('Select an .xlsx template or a personal LMS .csv file.');const result=ext==='xlsx'?await parseXLSX(await f.arrayBuffer()):parseImport(await f.text());if(epoch!==importEpoch)return;if(hasEntries()&&!confirm('Replace current grades, statuses, projections, and individual deadlines with this import?')){$('import-message').textContent='Import canceled; existing entries unchanged.';return}state.items=result.items;state.deadlines={};if(result.section)state.section=result.section;syncSetup();render();$('import-message').className='ok';$('import-message').textContent=`Imported ${result.numeric} actual score(s) from ${result.matched} recognized assessments. Numeric grades are locked. ${result.section?'Section '+result.section+' selected. ':'Verify your section. '}Review imported scores and mark submitted-but-ungraded work.`}catch(e){if(epoch!==importEpoch)return;$('import-message').className='error';$('import-message').textContent=e.message||'Could not read this grade file. No scores imported.'}finally{if(epoch===importEpoch)$('file').value=''}});
+$('template').addEventListener('click',()=>{const bytes=Uint8Array.from(atob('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'),c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=el('a');a.href=url;a.download='734-personal-grade-template.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('section').addEventListener('change',()=>{state.section=$('section').value;render();announce()});$('date').addEventListener('change',()=>{date=$('date').value||today();$('date').value=date;render();announce()});$('target').addEventListener('change',()=>{state.target=Number($('target').value);summaries();announce()});$('mode').addEventListener('change',()=>{state.mode=$('mode').value;render()});
+for(const p of [60,70,80,90,100])$('presets').append(button(p+'%',()=>{for(const a of items())if(a.id!=='ec'&&placement(a)==='projected'&&entry(a.id).actual===null){const e=entry(a.id);e.projected=a.max*SCALE*p/100;if(e.status!=='submitted')e.status='projected'}render()}));
+function printReport(){
+ const t=totals(), report=$('print-report');report.replaceChildren();
+ const stamp=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',dateStyle:'long',timeStyle:'long'}).format(new Date());
+ report.append(el('div','eyebrow','OLED / EGLC 734 · Fall 2026 · Section '+state.section+'HY'),el('h1','','Final grade planning report'),el('p','print-stamp','Printed / saved: '+stamp+' (Pacific time)'),el('p','print-stamp','PLANNING TOOL ONLY — NOT AN OFFICIAL GRADE REPORT'),el('p','','Assessment schedule as of: '+date+' · Target grade: '+grade(state.target*SCALE)));
+ const table=el('table');const head=el('thead'),hr=el('tr');for(const x of ['Assessment','Planning deadline (PT)','Status','Actual points','Projected points'])hr.append(el('th','',x));head.append(hr);table.append(head);const body=el('tbody');
+ for(const a of t.all){const e=entry(a.id),r=el('tr');const status=e.actual!==null?(e.locked?'Imported actual':'Actual'):e.status==='submitted'?'Submitted, ungraded':placement(a)==='actual'?'No actual score':'Projected / not graded';for(const x of [a.name,dueText(a.date,a.time)+(a.override?' (individual; original '+dueText(a.original,a.originalTime)+')':''),status,e.actual===null?'—':fmt(e.actual)+' / '+a.max,e.projected===null?'—':fmt(e.projected)+' / '+a.max])r.append(el('td','',x));body.append(r)}
+ table.append(body);report.append(table);
+ report.append(el('h2','','Current standing and forecast'),el('p','','Actual accumulated points: '+fmt(t.earned)+' / '+fmt(t.den)+' · Current grade: '+grade(t.earned,t.den)+' ('+pct(t.earned,t.den)+')'),el('p','','Remaining regular points: '+fmt(t.remaining)+' · Remaining extra credit: '+fmt(t.ecRemaining)),el('p','','Projected total: '+((t.actual.length||t.ungraded.some(a=>entry(a.id).projected!==null))?fmt(t.total)+' / 1,000 ('+grade(t.total)+')':'—')+' · Maximum possible: '+fmt(t.max)+' ('+grade(t.max)+')'),el('p','','Ungraded items without projections: '+t.blanks.length+'. Blank projections count as zero in the scenario only.'));
+ const req=el('table'),rh=el('thead'),rr=el('tr');for(const x of ['Target','Points needed','% of all remaining','No more extra credit','All remaining extra credit'])rr.append(el('th','',x));rh.append(rr);const rb=$('requirements').cloneNode(true);rb.removeAttribute('id');req.append(rh,rb);report.append(el('h2','','Points needed for each grade'),req);
+ const note=el('div','print-disclaimer');note.append(el('strong','','PLANNING TOOL ONLY — NOT AN OFFICIAL GRADE REPORT'),el('p','',$('disclaimer-text').textContent),el('p','','This report contains educational grade information. Store or dispose of it securely.'));report.append(note);
+}
+function clearSession(message=''){
+ ++importEpoch;state=fresh();date=today();removeLegacySaved();$('file').value='';$('import-message').className='muted';$('import-message').textContent='Only your own records, please. Entire class exports are rejected.';$('action-msg').textContent=message;$('print-report').replaceChildren();syncSetup();render();
+}
+$('print').addEventListener('click',()=>{printReport();window.print()});
+window.addEventListener('beforeprint',printReport);
+window.addEventListener('afterprint',()=>{$('print-report').replaceChildren()});
+$('reset').addEventListener('click',()=>{if(confirm('Clear every score, projection, and setting in this session?'))clearSession('Calculator cleared.')});
+// pagehide handles navigation and most close/reload paths; persisted pageshow
+// handles back/forward-cache restoration. No data are saved by the app.
+window.addEventListener('pagehide',()=>clearSession());
+window.addEventListener('pageshow',e=>{if(e.persisted)clearSession()});
+removeLegacySaved();syncSetup();render();$('startup-note').hidden=true;
+</script>
+</body>
+</html>
